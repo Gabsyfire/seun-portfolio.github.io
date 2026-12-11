@@ -1,42 +1,39 @@
-# Task 5: Remove em dashes site-wide
+# Task 6: Dataverse storage case study
 
-Every em dash removed from the rendered site. The default replacement is the comma,
-with three narrow exceptions where a comma would be wrong rather than merely different.
-
-## The rule applied
-
-| Where the dash was doing this | Replacement | Example |
-|---|---|---|
-| Joining clauses or trailing an aside (the common case) | comma | `people actually use, five Copilot Studio agents in production, daily` |
-| Introducing a list | colon | `in daily business use: helpdesk, sales, procurement, reporting and security` |
-| Name, then descriptor (titles, window title bars) | colon | `VaultBridge: Multi-Tenant Credential Vault` |
-| Wrapping a parenthetical that already contains commas | parentheses | `The sales floor's needs (speed, clarity, headline numbers) drove the design` |
-| Joining two independent clauses | semicolon | `not accuracy on a test set; it is that these are open on people's screens` |
-| Short diagram or UI chip labels | parentheses | `Dataverse (write)`, `Azure Function (.NET 8)` |
-
-A blanket find-and-replace to a comma was not viable: it produced run-on lists
-(`in daily business use, helpdesk, sales, procurement...`), ambiguous diagram nodes
-(`Dataverse, write`), and comma splices.
+Published the supplied article (`dataverse-storage-article.md` plus 9 screenshots) as a
+case study page in the site's existing layout.
 
 ## Files changed
-- [x] `index.html`, all 14 `projects/*.html`, `articles/sharepoint-governance.html`, `privacy-policy.html`
-- [x] `js/main.js`: skill-modal bullet text
-- [x] `cloudflare-worker/worker.js`: chatbot system prompt told not to emit em dashes,
-      so live chat answers match the site
+- [x] `projects/dataverse-storage-optimisation.html` — NEW, 12 sections
+- [x] `assets/images/projects/dataverse-storage/` — 9 screenshots
+- [x] `css/project-detail.css` — `.detail-table` and `.project-content ol` (the site had neither)
+- [x] `index.html` — Featured Projects card, placed first (newest-first precedent)
+- [x] `sitemap.xml` — new URL first among projects; homepage lastmod bumped
 
-## Also fixed
-Two sentences in `projects/automated-document-management.html` started with a lowercase
-"the", left over from the vendor-brand sweep in Task 4 replacing a brand name that had
-been the first word of the sentence.
+## Decisions
+**Placed in `projects/`, not the blog.** It is client delivery work with architecture,
+metrics and lessons, which is what the other 14 pages in `projects/` are. The blog grid
+is thought-leadership. Both folders already share the same `project-detail.css` shell,
+so moving it later is a file rename plus two link changes.
 
-## Left alone deliberately
-En dashes in numeric ranges (`Days 0&ndash;30`) are correct typography and are not em dashes.
+**The ASCII architecture block became an inline-SVG schematic.** `tasks/lessons.md`
+requires a real schematic on every case study page, and the site has no `pre`/`code`
+styling, so a monospace block would have needed new CSS and still looked foreign. The
+topology and every label are the same. All prose is verbatim.
+
+**Tables needed new CSS.** `.detail-table-wrap` scrolls horizontally on narrow screens
+so the page itself never overflows.
+
+## Known placeholder
+The "After" database figure in the Before vs After table is an estimate:
+**~41 GB** and **&minus;29%**, with 29% also in the page title, the card heading, the
+card stat tile and the meta description. The final figure replaces all five.
 
 ## Verification
-- [x] 0 em dashes remain in any `.html` or `.js` file
-- [x] HTML tag-balance across all 19 pages; sidebar links to section ids still 1:1
-- [x] No doubled commas, orphan commas, or commas stranded before a closing tag
-- [x] Rendered dark and light at 1440px and 375px; diagram labels still fit their boxes
-      after the switch to parentheses
-- [x] `main.js` and `worker.js` syntax checks; `sitemap.xml` well-formed
-- [x] Confidentiality sweep from Task 4 still clean
+- [x] Tag balance across all 20 pages; sidebar links to section ids 1:1 (12 of 12)
+- [x] All 9 images return 200 and load; the first screenshot run's failures were the
+      documented lazy-loading artefact, re-checked with eager loading
+- [x] Rendered dark at 1440px and light at 375px: 0px horizontal overflow, no page errors
+- [x] sitemap.xml well-formed; every URL resolves to a file
+- [x] No em dashes in rendered content (the only `&mdash;` left in the repo are the
+      examples inside `tasks/lessons.md` that document the rule itself)

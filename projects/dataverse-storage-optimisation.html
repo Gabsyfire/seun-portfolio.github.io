@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Case study on moving 597,000 emails out of Dynamics 365 into Azure SQL and Blob storage, keeping them searchable in CRM through a virtual table, and cutting Dataverse database storage by 29%.">
+    <meta name="keywords" content="Dataverse storage, Dynamics 365, Azure Functions, Azure SQL, virtual tables, Synapse Link, Power Platform, cost optimisation, email archive, .NET 8">
+    <meta name="author" content="Seun Ogunwande">
+    <link rel="canonical" href="https://gabsyfy.co.uk/projects/dataverse-storage-optimisation.html">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Cutting Dataverse storage by 29% in two weeks, without losing a single email | Seun Ogunwande">
+    <meta property="og:description" content="597,000 emails moved out of Dynamics 365 into Azure, still searchable from CRM, with the storage add-on cancelled.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://gabsyfy.co.uk/projects/dataverse-storage-optimisation.html">
+    <meta property="og:image" content="https://gabsyfy.co.uk/assets/images/profile.jpg">
+
+    <title>Cutting Dataverse storage by 29% in two weeks, without losing a single email | Seun Ogunwande</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/project-detail.css">
+    <style>
+        .screenshot-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin: var(--spacing-lg) 0;
+        }
+        .screenshot-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .screenshot-card-label {
+            padding: var(--spacing-sm) var(--spacing-md);
+            font-size: var(--font-size-sm);
+            color: var(--color-text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <script>if(localStorage.getItem('theme')!=='dark')document.body.classList.add('light-theme')</script>
+
+    <!-- Hero -->
+    <section class="project-hero">
+        <div class="project-hero-nav">
+            <a href="../index.html#projects" class="back-link">&larr; Back to Portfolio</a>
+            <button class="theme-toggle" aria-label="Toggle light/dark mode">
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+        <h1>Cutting Dataverse storage by 29% in two weeks, without losing a single email</h1>
+        <p class="project-tagline">How we moved 597,000 emails out of Dynamics 365 into Azure, kept them searchable in CRM, built a full backup alongside, and removed a &pound;5,000+ a year storage add-on</p>
+    </section>
+
+    <!-- Main Layout -->
+    <div class="project-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="project-sidebar">
+            <nav>
+                <a href="#executive-summary" class="sidebar-link">Executive Summary</a>
+                <a href="#results" class="sidebar-link">Before vs After</a>
+                <a href="#analysis" class="sidebar-link">Where the Storage Went</a>
+                <a href="#rules" class="sidebar-link">The Rules We Agreed</a>
+                <a href="#architecture" class="sidebar-link">Architecture</a>
+                <a href="#archive-engine" class="sidebar-link">The Archive Engine</a>
+                <a href="#searchable" class="sidebar-link">Keeping It Searchable</a>
+                <a href="#backup" class="sidebar-link">The Backup</a>
+                <a href="#surprises" class="sidebar-link">What Surprised Us</a>
+                <a href="#timeline" class="sidebar-link">Timeline</a>
+                <a href="#takeaways" class="sidebar-link">Takeaways</a>
+                <a href="#cta" class="sidebar-link">Get in Touch</a>
+            </nav>
+        </aside>
+
+        <!-- Content -->
+        <div class="project-content">
+
+            <section id="executive-summary">
+                <h2>Executive Summary</h2>
+                <p><strong>The client:</strong> a UK and Ireland managed service provider running Dynamics 365 Sales and Customer Service on one production environment, with about ten years of history.</p>
+                <p><strong>The problem:</strong> Dataverse database storage was at <strong>88%</strong> and growing, and the business was paying for <strong>15 GB of extra database capacity</strong> every month just to stay under the limit. The renewal was two weeks away.</p>
+                <p><strong>The brief:</strong> get database usage down far enough to drop the add-on, keep every email searchable from CRM, and don't touch anything users rely on day to day.</p>
+            </section>
+
+            <section id="results">
+                <h2>Before vs After</h2>
+                <div class="detail-table-wrap">
+                    <table class="detail-table">
+                        <thead>
+                            <tr><th>Metric</th><th>Before</th><th>After</th><th>Change</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Database storage used</td><td><strong>57.5 GB</strong> (88%)</td><td><strong>~41 GB</strong></td><td><strong>&minus;29%</strong></td></tr>
+                            <tr><td>Emails stored in Dataverse</td><td>~809,000</td><td>~212,000</td><td><strong>&minus;597,000</strong></td></tr>
+                            <tr><td>Activity party rows</td><td>~3.1 million</td><td>~1.9 million</td><td>&minus;39%</td></tr>
+                            <tr><td>Dataverse search index</td><td>13.0 GB</td><td>9.3 GB</td><td>&minus;28%</td></tr>
+                            <tr><td>File storage used</td><td>200.2 GB</td><td>179.1 GB</td><td>&minus;11%</td></tr>
+                            <tr><td>Database capacity add-on</td><td>15 GB</td><td><strong>0 GB</strong></td><td><strong>Cancelled</strong></td></tr>
+                            <tr><td>File capacity add-on</td><td>200 GB</td><td>~130 GB</td><td>&minus;35%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="screenshot-card">
+                    <img src="../assets/images/projects/dataverse-storage/01-before-capacity.png" alt="Power Platform admin centre capacity page showing database storage at 57.5 GB of 65.5 GB with a capacity warning" loading="lazy">
+                    <div class="screenshot-card-label">Before: database at 57.5 GB of 65.5 GB, with the admin centre warning about capacity.</div>
+                </div>
+                <div class="screenshot-card">
+                    <img src="../assets/images/projects/dataverse-storage/03-after-capacity.png" alt="Power Platform admin centre capacity page showing database storage reduced to 46.2 GB" loading="lazy">
+                    <div class="screenshot-card-label">After the deletes, and before the recycle bin purge: 46.2 GB. Emptying the recycle bin takes it to about 41 GB.</div>
+                </div>
+                <p><strong>Annual saving: about &pound;6,400 a year (ex VAT)</strong>, mostly from cancelling the database add-on (about &pound;5,200) and right-sizing the file add-on (about &pound;1,200). The Azure services that replace it cost a small fraction of that.</p>
+                <p>Nothing was lost. Every archived email, including its body, recipients and attachments, sits in Azure, is linked back to its account, and opens from inside CRM.</p>
+            </section>
+
+            <section id="analysis">
+                <h2>Where the Storage Went</h2>
+                <p>Before moving anything, we measured. Two findings shaped the whole project:</p>
+                <ol>
+                    <li><strong>Activities were about 26 GB</strong>, almost half the database. Most of it was email, and much of that was system noise: automated notifications, bulk sends, auto-replies and alerts tracked from shared mailboxes.</li>
+                    <li><strong>The Dataverse search index was about 13 GB</strong>, and it counts as database storage. Every indexed email was paying twice.</li>
+                </ol>
+                <div class="screenshot-card">
+                    <img src="../assets/images/projects/dataverse-storage/02-before-search-index.png" alt="Capacity breakdown showing the Dataverse search index at 12.96 GB and the recycle bin at 2.22 GB" loading="lazy">
+                    <div class="screenshot-card-label">The search index and recycle bin both count as database storage.</div>
+                </div>
+                <p>System data (async jobs, plug-in traces, import logs) was already clean, so the usual quick wins weren't available. The only real lever was moving data out.</p>
+            </section>
+
+            <section id="rules">
+                <h2>The Rules We Agreed</h2>
+                <ul>
+                    <li><strong>Archive, never just delete.</strong> Everything goes to Azure first, including noise.</li>
+                    <li><strong>Rule B:</strong> every email older than 1 year.</li>
+                    <li><strong>Rules A and C:</strong> system, bulk and noise emails older than 90 days.</li>
+                    <li><strong>Verify before delete.</strong> A batch is only deleted from Dataverse once every record is confirmed in Azure.</li>
+                    <li><strong>Stop the noise at source.</strong> Mailbox tracking for individual users and personal queues was changed to "emails from CRM leads, contacts and accounts only". Support queues were left as they were.</li>
+                </ul>
+            </section>
+
+            <section id="architecture">
+                <h2>Architecture</h2>
+                <div class="architecture-mockup">
+                    <svg viewBox="0 0 920 500" xmlns="http://www.w3.org/2000/svg" role="img"
+                         aria-label="Schematic of the archive: an Azure Function on .NET 8 reads email from Dataverse using its managed identity, writes the text, recipients and metadata to Azure SQL and the attachments to Blob storage, and submits a bulk delete back to Dataverse only once the slice has been verified. A model-driven app reads the archive read-only through a virtual table, an email body viewer and an attachment viewer"
+                         style="width:100%;height:auto;display:block">
+                        <defs>
+                          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 0 L 10 5 L 0 10 z" style="fill:var(--color-text-muted)"/>
+                          </marker>
+                        </defs>
+                        <rect x="20" y="95" width="160" height="56" rx="5" style="fill:rgba(0,168,255,0.1);stroke:var(--color-primary);stroke-width:1"/>
+                        <text x="100.0" y="127.0" text-anchor="middle" style="fill:var(--color-primary);font-size:12px;font-weight:600">Dataverse</text>
+                        <line x1="180" y1="123" x2="246" y2="123" style="stroke:var(--color-text-muted);stroke-width:1.5;fill:none" marker-end="url(#arrow)"/>
+                        <text x="213" y="113" text-anchor="middle" style="fill:var(--color-text-secondary);font-size:11px">read</text>
+                        <rect x="250" y="40" width="270" height="170" rx="8" style="fill:var(--color-surface);stroke:var(--color-border);stroke-width:1"/>
+                        <text x="262" y="60" style="fill:var(--color-text-muted);font-size:12px;font-weight:600">Azure Function (.NET 8)</text>
+                        <rect x="265" y="75" width="240" height="44" rx="5" style="fill:rgba(0,168,255,0.1);stroke:var(--color-primary);stroke-width:1"/>
+                        <text x="385.0" y="101.0" text-anchor="middle" style="fill:var(--color-primary);font-size:12px;font-weight:600">Copy, verify, delete</text>
+                        <rect x="265" y="135" width="240" height="44" rx="5" style="fill:rgba(0,168,255,0.1);stroke:var(--color-primary);stroke-width:1"/>
+                        <text x="385.0" y="161.0" text-anchor="middle" style="fill:var(--color-primary);font-size:12px;font-weight:600">Managed identity</text>
+                        <line x1="520" y1="123" x2="586" y2="123" style="stroke:var(--color-text-muted);stroke-width:1.5;fill:none" marker-end="url(#arrow)"/>
+                        <text x="553" y="113" text-anchor="middle" style="fill:var(--color-text-secondary);font-size:11px">write</text>
+                        <rect x="590" y="40" width="300" height="170" rx="8" style="fill:var(--color-surface);stroke:var(--color-border);stroke-width:1"/>
+                        <text x="602" y="60" style="fill:var(--color-text-muted);font-size:12px;font-weight:600">Archive in Azure</text>
+                        <rect x="605" y="75" width="270" height="44" rx="5" style="fill:rgba(0,168,255,0.1);stroke:var(--color-primary);stroke-width:1"/>
+                        <text x="740.0" y="101.0" text-anchor="middle" style="fill:var(--color-primary);font-size:12px;font-weight:600">Azure SQL (serverless)</text>
+                        <rect x="605" y="135" width="270" height="44" rx="5" style="fill:rgba(0,168,255,0.1);stroke:var(--color-primary);stroke-width:1"/>
+                        <text x="740.0" y="161.0" text-anchor="middle" style="fill:var(--color-primary);font-size:12px;font-weight:600">Blob storage</text>
+                        <path d="M 385 210 L 385 265 L 100 265 L 100 155" style="stroke:var(--color-text-muted);stroke-width:1.5;fill:none" marker-end="url(#arrow)"/>
+                        <text x="243" y="280" text-anchor="middle" style="fill:var(--color-text-secondary);font-size:11px">bulk delete, after verification</text>
+                        <line x1="740" y1="210" x2="740" y2="326" style="stroke:var(--color-text-muted);stroke-width:1.5;fill:none" marker-end="url(#arrow)"/>
+                        <text x="752" y="272" text-anchor="start" style="fill:var(--color-text-secondary);font-size:11px">read-only</text>
+                        <rect x="250" y="330" width="640" height="140" rx="8" style="fill:var(--color-surface);stroke:var(--color-border);stroke-width:1"/>
+                        <text x="262" y="350" style="fill:var(--color-text-muted);font-size:12px;font-weight:600">CRM (model-driven app)</text>
+                        <rect x="265" y="385" width="190" height="56" rx="5" style="fill:rgba(0,168,255,0.1);stroke:var(--color-primary);stroke-width:1"/>
+                        <text x="360.0" y="417.0" text-anchor="middle" style="fill:var(--color-primary);font-size:12px;font-weight:600">Virtual table</text>
+                        <rect x="475" y="385" width="190" height="56" rx="5" style="fill:rgba(0,168,255,0.1);stroke:var(--color-primary);stroke-width:1"/>
+                        <text x="570.0" y="417.0" text-anchor="middle" style="fill:var(--color-primary);font-size:12px;font-weight:600">Email body viewer</text>
+                        <rect x="685" y="385" width="190" height="56" rx="5" style="fill:rgba(0,168,255,0.1);stroke:var(--color-primary);stroke-width:1"/>
+                        <text x="780.0" y="417.0" text-anchor="middle" style="fill:var(--color-primary);font-size:12px;font-weight:600">Attachment viewer</text>
+                    </svg>
+                </div>
+            </section>
+
+            <section id="archive-engine">
+                <h2>The Archive Engine</h2>
+                <p>An Azure Function splits the archive into <strong>597 time slices</strong> (weekly for old email, monthly for noise) and works through them on a timer with four workers. Each slice moves through four stages:</p>
+                <p><strong>Copy &rarr; Verify &rarr; Bulk delete &rarr; Done</strong></p>
+                <ul>
+                    <li><strong>Copy:</strong> pages through emails with FetchXML and writes the email, its recipients and attachment rows to SQL in a single transaction, with a checkpoint after every page. If a run stops halfway, it carries on where it left off.</li>
+                    <li><strong>Attachments</strong> go to Blob storage. Large ones are downloaded in 4 MB blocks, because a single Dataverse response is capped at about 116 MB. One slice failed on a 205 MB batch until we added this.</li>
+                    <li><strong>Verify:</strong> re-queries Dataverse for every ID in the slice and confirms each one exists in SQL. Anything missing sends the slice back to Copy.</li>
+                    <li><strong>Delete:</strong> submits a server-side <strong>bulk delete job</strong> for the slice, filtered to records not modified since the copy started. Anything that changed mid-copy stays in CRM for the next run.</li>
+                </ul>
+                <p>All authentication uses the Function's <strong>managed identity</strong>: Dataverse through an application user, SQL through Entra-only auth, and Blob through role assignments. There are no secrets in configuration.</p>
+            </section>
+
+            <section id="searchable">
+                <h2>Keeping It Searchable</h2>
+                <p>Archived email shouldn't disappear from the user's point of view. We added:</p>
+                <ul>
+                    <li>A <strong>virtual table</strong> over the Azure SQL archive, using the SQL Server virtual connector. It's read-only, and <strong>it stores nothing in Dataverse</strong>.</li>
+                    <li><strong>Account linking:</strong> each archived email is mapped to an account through its Regarding record (contact, case, opportunity, order and so on), falling back to its senders and recipients. <strong>98% of archived emails</strong> link to an account.</li>
+                    <li>An <strong>Email Archive</strong> subgrid on the account forms, next to the live timeline.</li>
+                    <li>An <strong>HTML web resource</strong> that renders the original email inside a sandboxed iframe, embedded images included, because the standard rich-text control won't display a full HTML email.</li>
+                    <li>An <strong>attachment viewer</strong>: a small HTTP endpoint on the same Function, protected by App Service Authentication (Entra ID, tenant only), that streams files from Blob. Users click once and are signed in automatically, and the files never become public.</li>
+                </ul>
+                <div class="screenshot-card">
+                    <img src="../assets/images/projects/dataverse-storage/05-account-email-archive.png" alt="Account form in CRM showing an Email Archive subgrid of archived emails beside the live timeline, with customer details greyed out" loading="lazy">
+                    <div class="screenshot-card-label">Archived emails appear on the account alongside the live timeline. Customer details are greyed out.</div>
+                </div>
+                <div class="screenshot-card">
+                    <img src="../assets/images/projects/dataverse-storage/06-archived-email-record.png" alt="A read-only archived email record opened in CRM showing sender, recipients, linked account and the archive rule that matched" loading="lazy">
+                    <div class="screenshot-card-label">An archived email opened in CRM: read-only, with sender, recipients, account and archive rule.</div>
+                </div>
+                <div class="screenshot-card">
+                    <img src="../assets/images/projects/dataverse-storage/07-email-body-attachments.png" alt="Rendered email body in CRM with an attachment bar above it offering one-click access to files stored in Azure" loading="lazy">
+                    <div class="screenshot-card-label">The body is rendered as the original HTML, with a one-click attachment link that opens from Azure after Entra sign-in.</div>
+                </div>
+            </section>
+
+            <section id="backup">
+                <h2>The Backup</h2>
+                <p>Once the archive was the only copy of 597,000 emails, backup became non-negotiable. We added:</p>
+                <ul>
+                    <li><strong>Database:</strong> Dataverse <strong>Link to Data Lake</strong> (Azure Synapse Link) exporting all 1,183 tables to ADLS Gen2, using incremental update folders, so each hour gets a time-stamped folder of changes and there's point-in-time history.</li>
+                    <li><strong>Files and audit:</strong> the data lake link skips notes with attachments, the Attachment table and (for CSV profiles) the audit table. A second job in the same Function copies those hourly: about <strong>77,000 note files (48 GB)</strong>, <strong>200,000 email attachments (14 GB)</strong> and <strong>660,000 file-column files (26 GB)</strong>.</li>
+                    <li><strong>Environment backups:</strong> retention raised to 28 days.</li>
+                </ul>
+                <div class="screenshot-card">
+                    <img src="../assets/images/projects/dataverse-storage/08-backup-retention.png" alt="Environment settings panel showing backup retention set to 28 days" loading="lazy">
+                </div>
+                <ul>
+                    <li><strong>Archive protection:</strong> geo-redundant SQL backups, 35-day point-in-time restore with long-term retention, Blob soft delete and resource locks.</li>
+                </ul>
+            </section>
+
+            <section id="surprises">
+                <h2>What Surprised Us</h2>
+                <ul>
+                    <li><strong>The recycle bin counts against storage.</strong> Deleted records sat in it, using 5.2 GB, until we emptied it.</li>
+                </ul>
+                <div class="screenshot-card">
+                    <img src="../assets/images/projects/dataverse-storage/04-after-search-index.png" alt="Capacity breakdown after the work showing the Dataverse search index down to 9.34 GB and an empty recycle bin" loading="lazy">
+                    <div class="screenshot-card-label">After: the search index fell from 13.0 GB to 9.3 GB, and the recycle bin is empty.</div>
+                </div>
+                <ul>
+                    <li><strong>The search index doesn't do what the settings say.</strong> Tables we'd removed from Dataverse search were still in the index because model-driven apps that use them are indexed automatically. Deleting the archived emails shrank the index by itself.</li>
+                    <li><strong>The Data Lake link isn't a complete backup on its own.</strong> Notes with files, email attachments and (on CSV profiles) audit history have to be copied separately.</li>
+                    <li><strong>Old audit rows can break queries.</strong> Audit records that point at a table from an uninstalled solution fail the whole page when read. The backup reads the affected seconds row by row and skips only the rows it can't read.</li>
+                    <li><strong>Virtual table relationships must be set to NoCascade.</strong></li>
+                    <li><strong>The admin centre capacity figures lag by about 24 hours.</strong> We measured progress through the API and confirmed it in the admin centre the next morning.</li>
+                </ul>
+                <div class="screenshot-card">
+                    <img src="../assets/images/projects/dataverse-storage/09-capacity-addon-seats.png" alt="Licensing page showing the database capacity add-on scheduled for removal at renewal, with account identifiers greyed out" loading="lazy">
+                    <div class="screenshot-card-label">The payoff: removing the database capacity add-on at renewal. Account identifiers are greyed out.</div>
+                </div>
+            </section>
+
+            <section id="timeline">
+                <h2>Timeline</h2>
+                <div class="detail-table-wrap">
+                    <table class="detail-table">
+                        <thead>
+                            <tr><th>Day</th><th>Milestone</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Measured storage, found the noise, agreed the rules</td></tr>
+                            <tr><td>2</td><td>Built and deployed the archive Function and SQL schema</td></tr>
+                            <tr><td>3</td><td>Copied 597,000 emails (all slices verified), started bulk deletes, fixed mailbox tracking</td></tr>
+                            <tr><td>4</td><td>Email Archive virtual table, account linking, body and attachment viewers in CRM</td></tr>
+                            <tr><td>5&ndash;6</td><td>Full backup: data lake link, files and audit job, archive hardening</td></tr>
+                            <tr><td>7&ndash;9</td><td>Bulk deletes completed, recycle bin purged, add-ons right-sized before renewal</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="takeaways">
+                <h2>Takeaways</h2>
+                <ol>
+                    <li><strong>Measure before you move.</strong> The biggest consumer wasn't where we expected, and the search index was quietly doubling it.</li>
+                    <li><strong>Make the archive feel like CRM.</strong> A virtual table plus two small web resources meant users barely noticed anything had moved.</li>
+                    <li><strong>Verify, then delete.</strong> Checkpointed, idempotent slices made a 600,000-record migration boring, which is exactly what you want.</li>
+                    <li><strong>Fix the inflow too.</strong> Archiving without changing mailbox tracking would have refilled the database within a year.</li>
+                    <li><strong>Back up what you now own.</strong> Once Azure holds the only copy, it needs its own backup, retention and locks.</li>
+                </ol>
+                <p><em>Stack: Dynamics 365 / Dataverse, Azure Functions (.NET 8 isolated, Flex Consumption), Azure SQL serverless, Azure Blob and ADLS Gen2, Dataverse virtual tables, Synapse Link, Entra ID App Service Authentication.</em></p>
+            </section>
+            <!-- CTA -->
+            <section id="cta">
+                <div class="cta-box">
+                    <h2>Get in Touch</h2>
+                    <p>Running out of Dataverse capacity, or paying for add-ons to stay under the limit? I am happy to talk it through.</p>
+                    <a href="../contact.html" class="btn">Get in Touch &rarr;</a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="project-footer">
+        <p>&copy; <span id="year"></span> Seun Ogunwande. All rights reserved.</p>
+        <p><a href="../index.html">Back to Portfolio</a> | <a href="../privacy-policy.html">Privacy Policy</a></p>
+    </footer>
+
+    <script>
+  var themeBtn = document.querySelector('.theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function() {
+      document.body.classList.toggle('light-theme');
+      localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    });
+  }
+        document.getElementById('year').textContent = new Date().getFullYear();
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        const sections = document.querySelectorAll('.project-content section[id]');
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (window.pageYOffset >= section.offsetTop - 100) current = section.id;
+            });
+            sidebarLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+            });
+        });
+    </script>
+    <script src="../js/consent.js"></script>
+    <script src="../js/chatbot.js"></script>
+
+</body>
+</html>

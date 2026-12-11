@@ -149,6 +149,66 @@
 }
 
 /* Metric Grid */
+/* Numbered lists: the bulleted ul above uses a custom marker, so ol needs its own. */
+.project-content ol {
+  margin: 0 0 var(--spacing-md) var(--spacing-lg);
+  padding: 0;
+  color: var(--color-text-secondary);
+}
+
+.project-content ol li {
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.7;
+  padding-left: var(--spacing-xs);
+}
+
+.project-content ol li::marker {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Data tables. Wrapper scrolls on narrow screens rather than forcing page overflow. */
+.detail-table-wrap {
+  overflow-x: auto;
+  margin: var(--spacing-lg) 0;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.detail-table th,
+.detail-table td {
+  padding: var(--spacing-sm) var(--spacing-md);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.detail-table th {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  background-color: var(--color-surface);
+}
+
+.detail-table td {
+  color: var(--color-text-secondary);
+}
+
+.detail-table td:first-child {
+  white-space: normal;
+}
+
+.detail-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.detail-table strong {
+  color: var(--color-text-primary);
+}
+
 .metric-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
