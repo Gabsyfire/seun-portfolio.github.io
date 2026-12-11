@@ -9,6 +9,9 @@ case study page in the site's existing layout.
 - [x] `css/project-detail.css` — `.detail-table` and `.project-content ol` (the site had neither)
 - [x] `index.html` — Featured Projects card, placed first (newest-first precedent)
 - [x] `sitemap.xml` — new URL first among projects; homepage lastmod bumped
+- [x] `index.html` — also listed first in the Insights & Articles grid, with an inline
+      SVG illustration following the SharePoint card (the only other published article);
+      the Unsplash images in that grid belong to the Coming Soon placeholders
 
 ## Decisions
 **Placed in `projects/`, not the blog.** It is client delivery work with architecture,
