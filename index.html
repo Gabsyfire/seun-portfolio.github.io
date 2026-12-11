@@ -391,6 +391,72 @@
             <div class="container">
                 <h2 class="section-title slide-up">Featured Projects</h2>
                 <div class="projects-grid">
+                    <article class="project-card slide-up" data-href="projects/dataverse-storage-optimisation.html">
+                        <h3>Cutting Dataverse Storage by 29%</h3>
+                        <p>How we moved 597,000 emails out of Dynamics 365 into Azure, kept them searchable in CRM, built a full backup alongside, and removed a &pound;5,000+ a year storage add-on.</p>
+                        <div class="project-mockup">
+                            <div class="mockup-browser">
+                                <div class="mockup-titlebar">
+                                    <span class="mockup-dot red"></span>
+                                    <span class="mockup-dot yellow"></span>
+                                    <span class="mockup-dot green"></span>
+                                    <span class="mockup-titlebar-text">Archive Run: Slice Pipeline</span>
+                                </div>
+                                <div class="mockup-content">
+                                    <div class="mockup-stat-row">
+                                        <div class="mockup-stat">
+                                            <span class="mockup-stat-value">&minus;29%</span>
+                                            <span class="mockup-stat-label">Database</span>
+                                        </div>
+                                        <div class="mockup-stat">
+                                            <span class="mockup-stat-value accent">597k</span>
+                                            <span class="mockup-stat-label">Emails Archived</span>
+                                        </div>
+                                        <div class="mockup-stat">
+                                            <span class="mockup-stat-value">0 GB</span>
+                                            <span class="mockup-stat-label">Add-on</span>
+                                        </div>
+                                    </div>
+                                    <div class="mockup-pipeline">
+                                        <span class="mockup-stage done">Copy</span>
+                                        <span class="mockup-stage-arrow">&rarr;</span>
+                                        <span class="mockup-stage done">Verify</span>
+                                        <span class="mockup-stage-arrow">&rarr;</span>
+                                        <span class="mockup-stage active">Bulk delete</span>
+                                        <span class="mockup-stage-arrow">&rarr;</span>
+                                        <span class="mockup-stage pending">Done</span>
+                                    </div>
+                                    <div class="mockup-doc-list">
+                                        <div class="mockup-doc-row">
+                                            <span>Email text and recipients &rarr; Azure SQL</span>
+                                            <span class="mockup-badge green">Verified</span>
+                                        </div>
+                                        <div class="mockup-doc-row">
+                                            <span>Attachments &rarr; Blob storage</span>
+                                            <span class="mockup-badge green">Verified</span>
+                                        </div>
+                                        <div class="mockup-doc-row">
+                                            <span>Still searchable from the account form</span>
+                                            <span class="mockup-badge gray">Virtual table</span>
+                                        </div>
+                                    </div>
+                                    <div class="mockup-status-bar">
+                                        <span class="mockup-status-dot active"></span>
+                                        <span>Nothing deleted until every record is confirmed in Azure</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tech-tags">
+                            <span class="tag">Dynamics 365 / Dataverse</span>
+                            <span class="tag">Azure Functions</span>
+                            <span class="tag">.NET 8</span>
+                            <span class="tag">Azure SQL</span>
+                            <span class="tag">Virtual Tables</span>
+                        </div>
+                        <a href="projects/dataverse-storage-optimisation.html" class="project-card-link">View Case Study &rarr;</a>
+                    </article>
+
                     <article class="project-card slide-up" data-href="projects/copilot-studio-agent-suite.html">
                         <span class="project-flag">Flagship</span>
                         <h3>Copilot Studio Agent Suite</h3>
