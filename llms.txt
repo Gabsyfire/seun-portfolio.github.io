@@ -1,0 +1,39 @@
+# Seun Ogunwande
+
+> Dynamics 365 CE developer and Power Platform + AI specialist based in Belfast, Northern Ireland. Builds production AI agents, the business applications around them, and the Azure integration layer underneath.
+
+Five Copilot Studio agents run in daily business use, built on a retrieve, reason, act pattern: grounded retrieval from Dataverse and internal documentation, reasoning over it, then actions taken through audited Power Automate flows, with guardrails and a human escalation path. The integration layer is C# on .NET 8 in Azure Functions against the Dataverse Web API, with OAuth and Key Vault.
+
+Microsoft certified as an Azure AI Apps and Agents Developer Associate and a Power Platform Developer Associate, with Azure Administrator (AZ-104), DevOps Engineer Expert (AZ-400), Microsoft 365 Endpoint Administrator, and ITIL 4 Foundation.
+
+Background is managed services, delivering across a portfolio of client environments. Every case study below describes that work generically: no employer names, no client names, no commercially identifiable figures.
+
+## Featured case studies
+
+- [Dataverse Storage Optimisation](https://gabsyfy.co.uk/projects/dataverse-storage-optimisation.html): Moving several hundred thousand emails out of Dynamics 365 into Azure SQL and Blob storage, keeping them searchable in CRM through a virtual table.
+- [Copilot Studio Agent Suite](https://gabsyfy.co.uk/projects/copilot-studio-agent-suite.html): Five production Copilot Studio agents in daily use across helpdesk, sales, procurement, reporting and security, grounded on Dataverse and internal documentation.
+- [AI Job Dispatcher](https://gabsyfy.co.uk/projects/ai-job-dispatcher.html): A Power Automate and AI Builder agent that discovers open jobs, checks engineer availability and auto-assigns the nearest engineer using GPS data.
+- [Field Engineer Check-In App](https://gabsyfy.co.uk/projects/field-engineer-checkin-app.html): A GPS-enabled Power Apps canvas app: one-tap site check-in, a live manager dashboard and automatic time-on-site tracking.
+- [Enterprise Billing Integration](https://gabsyfy.co.uk/projects/billing-api-data-sync.html): A C# and .NET 8 Azure Function synchronising tens of thousands of records from a third-party billing API into Dataverse, using cursor pagination and composite alternate key upserts.
+- [Finance Proposal Gateway](https://gabsyfy.co.uk/projects/finance-proposal-gateway.html): A six-endpoint Azure Function gateway integrating Dynamics 365 CE with an external asset-leasing platform, brokering OAuth on both sides.
+- [VaultBridge](https://gabsyfy.co.uk/projects/vaultbridge-secrets-vault.html): A multi-tenant credential vault in React and .NET 8 with WebAuthn and FIDO2 passkeys, tenant isolation and audit logging.
+- [Sales Performance Dashboard](https://gabsyfy.co.uk/projects/sales-performance-dashboard.html): A Power BI dashboard on a Dataverse semantic model, with Row-Level Security separating representative and manager views.
+
+## Further case studies
+
+- [DialSync: Telephony to Dynamics 365](https://gabsyfy.co.uk/projects/dialsync-telephony-automation.html): A zero-touch pipeline turning daily phone-system call reports into live Dynamics 365 account statuses across two regions.
+- [One Renewal Engine, Two Clients](https://gabsyfy.co.uk/projects/one-renewal-engine-two-clients.html): Retiring a forked mobile implementation so a single Dynamics 365 renewal engine runs unchanged on both the web client and an offline mobile client.
+- [Account Industry Enrichment](https://gabsyfy.co.uk/projects/account-industry-enrichment.html): A four-source data enrichment pipeline resolving industry classification across a Dynamics 365 customer base.
+- [ISO 27001 ISMS Readiness](https://gabsyfy.co.uk/projects/iso27001-isms-readiness.html): An ISO 27001-aligned ISMS readiness programme: asset inventory, risk register, Intune compliance and an evidence-driven audit pass.
+- [Engineer Appointment Validation](https://gabsyfy.co.uk/projects/engineer-appointment-validation.html): Real-time qualification matching with Azure Maps routing, validating engineer appointments before dispatch.
+- [CRM Data Integration](https://gabsyfy.co.uk/projects/crm-data-integration.html): Connecting Dynamics 365 with external systems using Azure Logic Apps.
+- [Automated Document Management](https://gabsyfy.co.uk/projects/automated-document-management.html): E-signature and SharePoint integration driven by Power Automate.
+
+## Articles
+
+- [SharePoint Governance in the Microsoft 365 Era](https://gabsyfy.co.uk/articles/sharepoint-governance.html): A practical governance playbook covering site sprawl, oversharing, lifecycle policies and a 30/60/90 day plan.
+
+## Optional
+
+- [Contact](https://gabsyfy.co.uk/contact.html): Enquiries about Power Platform, Dynamics 365 CE and Copilot Studio work.
+- [Privacy policy](https://gabsyfy.co.uk/privacy-policy.html): How this site handles analytics and contact form data.
