@@ -6,7 +6,12 @@ Five Copilot Studio agents run in daily business use, built on a retrieve, reaso
 
 Microsoft certified as an Azure AI Apps and Agents Developer Associate and a Power Platform Developer Associate, with Azure Administrator (AZ-104), DevOps Engineer Expert (AZ-400), Microsoft 365 Endpoint Administrator, and ITIL 4 Foundation.
 
-Background is managed services, delivering across a portfolio of client environments. Every case study below describes that work generically: no employer names, no client names, no commercially identifiable figures.
+Background is managed services, delivering across a portfolio of client environments. Every case study below describes that work generically: no employer names and no client names.
+
+## Start here
+
+- [Seun Ogunwande](https://gabsyfy.co.uk/): Portfolio homepage. Positioning, background, skills grouped by area, and the full certification list.
+- [Certifications](https://gabsyfy.co.uk/#certifications): Thirteen certifications, each with a verification link, including Microsoft Azure AI Apps and Agents Developer Associate, Power Platform Developer Associate, Azure Administrator, DevOps Engineer Expert and ITIL 4 Foundation.
 
 ## Featured case studies
 
